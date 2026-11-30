@@ -1,0 +1,22 @@
+version: 2   # version du format YAML de dbt (toujours en haut du fichier)
+
+exposures:   # clé racine : "je déclare des exposures" (comme models: ou sources:)
+
+  - name: dashboard_livraisons          # identifiant technique : snake_case, sans espaces (OBLIGATOIRE)
+                                        # utilisé dans : dbt ls --select +exposure:dashboard_livraisons
+    label: Dashboard Livraisons Olist   # nom lisible affiché dans la doc (optionnel)
+    type: dashboard                     # nature : dashboard / notebook / analysis / ml / application (OBLIGATOIRE)
+    maturity: medium                    # fiabilité : high / medium / low (optionnel)
+    url: https://app.powerbi.com/exemple  # lien vers le vrai dashboard, active "View this exposure" (optionnel, URL fictive ici)
+    description: >                      # texte libre, écrit sur la ligne suivante grâce au ">"
+      Rapport Power BI de suivi des commandes et livraisons Olist.
+
+    depends_on:                         # de quels models le dashboard dépend (c'est ce qui crée les flèches dans le DAG)
+      - ref('fact_orders')              # ici ref() veut dire : "le dashboard lit ce model"
+      - ref('fact_orders_items')
+      - ref('dim_customers')
+      - ref('dim_products')
+      - ref('dim_sellers')
+
+    owner:                              # qui contacter si ça casse (OBLIGATOIRE : name ou email)
+      name: Houssainatou Barry          # nom seul : le repo est public, pas d'email perso
