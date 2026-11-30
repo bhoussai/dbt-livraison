@@ -6,10 +6,10 @@ exposures:   # clé racine : "je déclare des exposures" (comme models: ou sourc
                                         # utilisé dans : dbt ls --select +exposure:dashboard_livraisons
     label: Dashboard Livraisons Olist   # nom lisible affiché dans la doc (optionnel)
     type: dashboard                     # nature : dashboard / notebook / analysis / ml / application (OBLIGATOIRE)
-    maturity: medium                    # fiabilité : high / medium / low (optionnel)
+    maturity: low                    # fiabilité : high / medium / low (optionnel)
     url: https://app.powerbi.com/exemple  # lien vers le vrai dashboard, active "View this exposure" (optionnel, URL fictive ici)
     description: >                      # texte libre, écrit sur la ligne suivante grâce au ">"
-      Rapport Power BI de suivi des commandes et livraisons Olist.
+      Rapport Power BI prévu pour le suivi des commandes et livraisons Olist (à construire).
 
     depends_on:                         # de quels models le dashboard dépend (c'est ce qui crée les flèches dans le DAG)
       - ref('fact_orders')              # ici ref() veut dire : "le dashboard lit ce model"
